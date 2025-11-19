@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Agenda de Citas Próximas</title>
+    <style>
+        
+        body {
+            background-color: white;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+        }
+        .container {
+            
+            max-width: 500px; 
+            margin: 0 auto;
+            padding: 20px 15px;
+        }
+        h1 {
+            color: #00bcd4; 
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        
+        .cita-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); 
+            margin-bottom: 15px;
+            border-left: 5px solid #00bcd4; 
+            display: flex;
+            flex-direction: column;
+        }
+        .cita-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+            font-size: 0.95em;
+        }
+        .cita-icon {
+            margin-right: 10px;
+            font-size: 1.2em;
+            color: #00bcd4;
+        }
+        .cita-actions {
+            margin-top: 10px;
+            text-align: right;
+        }
+        .detalle-btn {
+            display: inline-block;
+            padding: 5px 10px;
+            background-color: #607d8b; 
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 0.85em;
+        }
+        .agendar-btn {
+            display: block;
+            text-align: center;
+            padding: 10px 15px;
+            background-color: #00bcd4; 
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        .no-citas {
+            text-align: center;
+            padding: 30px;
+            color: #555;
+            border: 1px dashed #ccc;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Agenda de Citas Próximas</h1>
+    
+        <a href="{% url 'citas:agendar_cita' %}" class="agendar-btn">
+            📅 Agendar Nueva Cita
+        </a>
+
+        <ul style="list-style: none; padding-left: 0;">
+            {% for cita in citas %}
+                <li class="cita-card">
+                    
+                    <div class="cita-info">
+                        <span class="cita-icon">#️⃣</span>
+                        Cita **#{{ cita.pk }}**
+                    </div>
+                    
+                    <div class="cita-info">
+                        <span class="cita-icon">📅</span>
+                        {{ cita.fecha_hora_inicio|date:"l, d M Y" }} a las **{{ cita.fecha_hora_inicio|time:"H:i" }} hrs**
+                    </div>
+
+                    <div class="cita-info">
+                        <span class="cita-icon">👤</span>
+                        Kinesiólogo: {{ cita.kinesiologo }}
+                    </div>
+
+                    <div class="cita-actions">
+                        <a href="{% url 'citas:detalle_cita' cita.pk %}" class="detalle-btn">
+                            Ver Detalle
+                        </a>
+                    </div>
+                </li>
+            {% empty %}
+                <div class="no-citas">
+                    No hay citas próximas agendadas. ¡Agenda una ahora!
+                </div>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>
